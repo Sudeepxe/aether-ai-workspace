@@ -95,6 +95,18 @@ workspace. Signing in or out also clears cached data and any unfinished reply.
 Someone who signs in on a second device still gets a separate workspace there. Fixing
 that needs an API operation that lists a user's workspaces.
 
+### Saved before answered
+
+Each request that changes workspace data runs in one database transaction. By default
+FastAPI closes such a transaction only after it has sent the response. A client could be
+told "created" and then get a 404 for the same workspace a moment later. In the browser
+this showed as "Couldn't set up your workspace" right after signing up.
+
+Routes now ask for the transaction with `Depends(..., scope="function")`, so the commit
+comes first. If the commit fails, the client gets an error and not a false success. A unit
+test checks every route for this, and an integration test slows the commit down to prove
+the order.
+
 ### Monthly partitions
 
 `audit_events` and `usage_events` have one partition per month, so old months can be

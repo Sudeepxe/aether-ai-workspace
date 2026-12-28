@@ -376,8 +376,8 @@ Checked on 28 December 2026 on Linux:
 
 | Check | Result |
 |---|---|
-| Unit and architecture tests | 377 passed, 87% coverage (80% required) |
-| Integration and security tests | 213 passed, 2 skipped because they need provider keys |
+| Unit and architecture tests | 378 passed, 87% coverage (80% required) |
+| Integration and security tests | 214 passed, 2 skipped because they need provider keys |
 | Web component tests | 44 passed |
 | Browser tests | 3 passed |
 | Ruff, mypy strict, import rules, ESLint, TypeScript | Passed |
