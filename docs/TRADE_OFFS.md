@@ -72,7 +72,8 @@ enough to respect the quota, not a full-suite gate on every PR.
   needs to accommodate a different real dimensionality
   (all-MiniLM-L6-v2 is 384), and ADR-8.4 explicitly gates that migration
   on the recall-verification work Phase 6 exists to do. Every retrieval
-  number in `PHASE5_RESULTS.md`/`PHASE6_RESULTS.md` is a real,
+  number in `evals/golden/v2/README.md` (Phase 5) and
+  `evals/golden/v2/PHASE6_RESULTS.md` is a real,
   measured number under this constraint — stated as a lower bound on
   what a real semantic embedder would achieve, not a ceiling.
 - **No cross-family faithfulness measurement.** ADR-6.5 requires a

@@ -18,13 +18,26 @@ Boundaries are enforced by **import-linter** (config in `pyproject.toml`)
 in three places: pre-commit, the CI lint lane, and
 `tests/architecture/test_import_boundaries.py`.
 
-## Sprint 0 state
+## Where to start reading
 
-Only bootstrap wiring exists: settings, JSON logging with correlation IDs,
-`/healthz` + `/readyz`, and a signal-aware worker skeleton. No business
-logic, by design. See `SPRINT_0_PLAN.md` and the repo-root README.
+| To understand | Open |
+|---|---|
+| How a chat message is answered | `src/aether/app/chat/send_message.py` |
+| How search works | `src/aether/app/retrieval/hybrid_search.py` |
+| How a document is processed | `src/aether/app/ingestion/process_document.py` |
+| How providers are chosen | `src/aether/app/llm/router.py` |
+| Every setting | `src/aether/config.py` |
 
 ## Commands
 
-From the repo root: `make lint · make typecheck · make test · make dev`.
-Locally within this app: `uv sync && uv run pytest`.
+From the repo root: `make lint`, `make typecheck`, `make test`,
+`make test-integration`, `make migrate`. See the
+[root README](../../README.md#quick-start) to run the whole application.
+
+Locally within this app, after `uv sync`:
+
+```bash
+uv run python -m aether.http.main       # API on port 8000
+uv run python -m aether.workers.main    # worker, metrics on port 9090
+uv run pytest -m "unit or architecture"
+```

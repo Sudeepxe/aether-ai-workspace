@@ -6,7 +6,7 @@ immutable once Accepted — superseding requires a new ADR linking back.
 **Status:** all 56 ADRs referenced by `docs/architecture/blueprint.md` (ADR-2.1
 through ADR-11.3) have been extracted into individual numbered files below,
 generated from the blueprint's per-chapter decision records and self-review
-findings (Sprint 0, SPRINT_0_PLAN days 1-2). The blueprint's per-chapter ADR
+findings (Sprint 0, days 1-2 of the [plan](../planning/sprint-0.md)). The blueprint's per-chapter ADR
 tables remain the canonical summary; these files carry the full MADR-lite detail
 (Context / Decision / Alternatives / Consequences / Revisit trigger).
 
