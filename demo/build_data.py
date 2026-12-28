@@ -46,11 +46,12 @@ GOLDEN = ROOT / "evals/golden/v2"
 SITE_DATA = ROOT / "demo/site/data"
 
 # Documents that exercise the parser, the splitter and unusual words. Compared, not shown.
+# These are finished reports, so ordinary documentation work does not make parity.json stale.
 EXTRA_DOCUMENTS = [
-    "docs/ENGINEERING.md",
-    "docs/COST_AND_SCALE.md",
-    "docs/api/quickstart.md",
-    "docs/TRADE_OFFS.md",
+    "docs/RAG_AUDIT_REPORT_V2.md",
+    "docs/architecture/06-ai-rag.md",
+    "evals/golden/v2/PHASE6_RESULTS.md",
+    "evals/golden/v2/PHASE7_MITIGATION_RESULTS.md",
 ]
 EXTRA_TEXT = (
     "First line of plain text. It has two sentences!\n\n"
