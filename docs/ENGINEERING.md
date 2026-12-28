@@ -26,6 +26,7 @@ flowchart LR
 | `contract` | Responses match the OpenAPI file | No |
 | `e2e` | Three flows work in a real browser | No |
 | `eval-smoke` | Both published evaluations give identical results | No |
+| `demo` | [The public demo](../demo/README.md) gives the application's answers and works in a browser | No |
 | `zap-baseline` | A passive ZAP scan of the running API finds nothing new | No |
 | `perf-smoke` | Response times stay within the limits in [the load tests](../infra/k6/README.md) | No |
 
@@ -41,6 +42,7 @@ but GitHub would still allow the merge.
 | `bootstrap-timing.yml` | Monthly | `make bootstrap` finishes within 15 minutes |
 | `restore-drill.yml` | Quarterly | A backup can be restored |
 | `soak-release.yml` | Version tags | One hour of load |
+| `deploy-demo.yml` | `main`, when the demo changes | Publishes the demo and tests the public page |
 | `deploy.yml` | By hand | Builds and signs images, and rehearses a rollback |
 
 GitHub switches off scheduled workflows in a public repository after 60 days without
