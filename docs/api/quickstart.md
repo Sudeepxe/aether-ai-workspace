@@ -9,8 +9,9 @@ It is proven for real, on every scheduled run of the
 workflow (`make devon-quickstart` locally) — not just written down and
 hoped to still be true (§9's "docs that can fail CI don't rot").
 
-All requests below are plain `curl` against a running instance
-(`http://localhost:8000` in the `dev` compose profile — `make dev`).
+All requests below use `curl`, `jq` and Bash against a running instance
+(`http://localhost:8000`). Start the services, the API and the worker as
+described in the [README](../../README.md#quick-start).
 
 ## 1. Register and log in
 
@@ -64,10 +65,14 @@ DOCUMENT_ID=$(echo "$INITIATE" | jq -r .document_id)
 OBJECT_KEY=$(echo "$INITIATE" | jq -r .object_key)
 UPLOAD_URL=$(echo "$INITIATE" | jq -r .upload_url)
 
-# upload_fields must accompany the file in the multipart body, in the
-# order the presigned policy expects — see docs/api's quickstart script
-# (apps/api/scripts/verify_devon_quickstart.py) for a robust, real
-# implementation rather than hand-rolling curl -F flags for every field.
+# Every entry of upload_fields goes into the form, and the file goes last.
+# Storage answers 204 when the upload succeeds.
+printf '%s' "$CONTENT" > pricing.txt
+FORM=()
+while IFS= read -r field; do FORM+=(--form-string "$field"); done \
+  < <(echo "$INITIATE" | jq -r '.upload_fields | to_entries[] | "\(.key)=\(.value)"')
+curl -s -o /dev/null -w '%{http_code}\n' "${FORM[@]}" \
+  -F "file=@pricing.txt;type=text/plain" "$UPLOAD_URL"
 
 curl -sX POST "http://localhost:8000/v1/workspaces/$WORKSPACE_ID/documents:confirm" \
   -H "Authorization: Bearer $ACCESS_TOKEN" \
@@ -75,7 +80,8 @@ curl -sX POST "http://localhost:8000/v1/workspaces/$WORKSPACE_ID/documents:confi
   -d '{"document_id": "'"$DOCUMENT_ID"'", "object_key": "'"$OBJECT_KEY"'", "filename": "pricing.txt", "mime": "text/plain", "size_bytes": '"$SIZE"', "content_sha256": "'"$SHA256"'"}'
 
 # Ingestion runs asynchronously (a real worker picks it up off the
-# outbox) — poll until status leaves "pending"/"processing":
+# outbox). The status moves through queued, scanning, parsing, chunking
+# and embedding. Repeat this until it is "ready", or "failed":
 curl -s "http://localhost:8000/v1/workspaces/$WORKSPACE_ID/documents/$DOCUMENT_ID" \
   -H "Authorization: Bearer $ACCESS_TOKEN" | jq .status
 ```
