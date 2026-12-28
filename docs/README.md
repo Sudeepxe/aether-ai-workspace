@@ -11,6 +11,7 @@ results.
 | [API guide](api/README.md) | Authentication, model providers and safe retries |
 | [OpenAPI file](../packages/contracts/openapi.json) | Every operation and schema, generated from the code |
 | [Runbooks](runbooks/README.md) | What to do for each alert |
+| [Demo](../demo/README.md) | How the light browser demo is built, checked and deployed |
 | [Load tests](../infra/k6/README.md) | What the k6 scripts check and their limits |
 
 ## Understand the design

@@ -17,11 +17,14 @@ and keeps every tenant's data apart inside the database itself.
 
 [Quick start](#quick-start) · [Architecture](#system-architecture) · [Results](#results-and-benchmarks) · [Limitations](#limitations) · [Documentation](docs/README.md)
 
+[<img src="docs/assets/readme/live-demo.svg" alt="Live Demo: try Aether AI Workspace in your browser" height="44">](https://sudeepxe12-aether-ai-workspace.static.hf.space)<br />
+<sub>A light version of the document search, running in your browser. The full application is not hosted.</sub>
+
 <img src="docs/assets/readme/hero.png" alt="The same question asked twice in Aether. Before the policy is uploaded, the reply is 'Not found in knowledge base'. After it is uploaded, the reply quotes the 30-day refund window and names refund-policy.md as its source. Measured: 20 of 20 basic cases correct, 60% recall at 6 on a harder set, and 0 of 10 trick questions stopped by the search-score check." width="1000">
 
 <br />
 
-<sub>Status: v1.0.0. It runs locally and has no hosted deployment. Without an API key, replies repeat the retrieved text instead of writing an answer.</sub>
+<sub>Status: v1.0.0. The full application runs locally and has no hosted deployment. Without an API key, replies repeat the retrieved text instead of writing an answer.</sub>
 
 </div>
 
@@ -220,6 +223,7 @@ aether-ai-workspace/
 ├── packages/contracts/      generated OpenAPI specification
 ├── evals/                   test questions, documents and the evaluation harness
 ├── infra/                   Compose, Dockerfiles, dashboards, alerts, load tests
+├── demo/                    light browser demo, its tests and build script
 ├── docs/                    architecture, decisions, API guide, runbooks, reports
 └── Makefile                 every common command
 ```
