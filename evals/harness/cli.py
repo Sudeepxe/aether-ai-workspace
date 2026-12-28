@@ -1,5 +1,5 @@
 """Entry point: ``PYTHONPATH=../.. uv run python -m evals.harness.cli run``
-from ``apps/api`` (or via ``make eval``/CI's eval-smoke and eval-nightly
+from ``apps/api`` (or via ``make benchmark``/CI's eval-smoke and eval-nightly
 jobs, issue #72) — ``PYTHONPATH=../..`` puts the repo root on the path
 so ``evals.*`` resolves, while ``aether.*`` resolves from apps/api's own
 venv as usual. Connects to whatever real Postgres/Redis/MinIO/ClamAV the
