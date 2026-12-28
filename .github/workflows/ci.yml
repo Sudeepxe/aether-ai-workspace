@@ -131,10 +131,14 @@ jobs:
           severity: CRITICAL
           exit-code: "1"
           trivyignores: .trivyignore
+      # System packages only: high findings in the Go libraries compiled into
+      # Caddy need a new Caddy release, which this repository can't make.
+      # Critical ones still fail the step above.
       - name: Scan web image for high-severity findings that have a fix
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: aether-web:ci
+          vuln-type: os
           severity: HIGH
           ignore-unfixed: true
           exit-code: "1"
