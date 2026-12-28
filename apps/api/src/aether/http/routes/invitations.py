@@ -65,7 +65,7 @@ def _to_membership_response(membership: Membership) -> MembershipResponse:
 async def create_invitation(
     workspace_id: UUID,
     body: CreateInvitationRequest,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> InvitationResponse:
     require_capability(scope.caller_membership.role, MANAGE_MEMBERS)
     result = await scope.create_invitation.execute(
@@ -91,7 +91,7 @@ async def create_invitation(
 async def revoke_invitation(
     workspace_id: UUID,
     invitation_id: UUID,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> None:
     require_capability(scope.caller_membership.role, MANAGE_MEMBERS)
     await scope.revoke_invitation.execute(
@@ -112,7 +112,7 @@ async def revoke_invitation(
 async def accept_invitation(
     token: str,
     session: AuthenticatedSession = Depends(get_current_session),
-    use_case: AcceptInvitation = Depends(get_invitation_acceptance_scope),
+    use_case: AcceptInvitation = Depends(get_invitation_acceptance_scope, scope="function"),
 ) -> MembershipResponse:
     membership = await use_case.execute(
         AcceptInvitationCommand(raw_token=token, accepting_user_id=session.user_id)

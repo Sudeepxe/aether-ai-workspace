@@ -104,7 +104,7 @@ def _to_message_response(item: MessageWithCitations) -> MessageResponse:
 async def create_thread(
     workspace_id: UUID,
     body: CreateThreadRequest,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> ThreadResponse:
     require_capability(scope.caller_membership.role, CREATE_MESSAGES)
     thread = await scope.create_thread.execute(
@@ -123,7 +123,7 @@ async def create_thread(
 )
 async def list_threads(
     workspace_id: UUID,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
     cursor: str | None = Query(default=None),
     limit: int = Query(default=DEFAULT_PAGE_LIMIT),
 ) -> ThreadListResponse:
@@ -145,7 +145,9 @@ async def list_threads(
     dependencies=[Depends(rate_limit_by_user(RateLimitClass.CHEAP))],
 )
 async def get_thread(
-    workspace_id: UUID, thread_id: UUID, scope: WorkspaceScope = Depends(get_workspace_scope)
+    workspace_id: UUID,
+    thread_id: UUID,
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> ThreadResponse:
     thread = await scope.get_thread.execute(
         GetThreadCommand(workspace_id=workspace_id, thread_id=thread_id)
@@ -163,7 +165,7 @@ async def update_thread(
     workspace_id: UUID,
     thread_id: UUID,
     body: UpdateThreadRequest,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> ThreadResponse:
     require_capability(scope.caller_membership.role, CREATE_MESSAGES)
     thread = await scope.update_thread.execute(
@@ -179,7 +181,9 @@ async def update_thread(
     dependencies=[Depends(rate_limit_by_user(RateLimitClass.CHEAP))],
 )
 async def delete_thread(
-    workspace_id: UUID, thread_id: UUID, scope: WorkspaceScope = Depends(get_workspace_scope)
+    workspace_id: UUID,
+    thread_id: UUID,
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> None:
     require_capability(scope.caller_membership.role, CREATE_MESSAGES)
     await scope.delete_thread.execute(
@@ -196,7 +200,7 @@ async def delete_thread(
 async def list_messages(
     workspace_id: UUID,
     thread_id: UUID,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
     cursor: str | None = Query(default=None),
     limit: int = Query(default=DEFAULT_PAGE_LIMIT),
 ) -> MessageListResponse:
@@ -230,7 +234,7 @@ async def submit_feedback(
     thread_id: UUID,
     message_id: UUID,
     body: SubmitFeedbackRequest,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> FeedbackResponse:
     require_capability(scope.caller_membership.role, CREATE_MESSAGES)
     feedback = await scope.submit_feedback.execute(

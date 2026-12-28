@@ -100,7 +100,7 @@ async def get_usage(
 async def get_budget(
     workspace_id: UUID,
     response: Response,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> BudgetResponse:
     budget = await scope.get_budget.execute(GetBudgetCommand(workspace_id=workspace_id))
     response.headers["ETag"] = _etag(budget)
@@ -117,7 +117,7 @@ async def update_budget(
     workspace_id: UUID,
     body: UpdateBudgetRequest,
     response: Response,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
     if_match: str | None = Header(default=None, alias="If-Match"),
 ) -> BudgetResponse:
     require_capability(scope.caller_membership.role, MANAGE_BUDGETS)
