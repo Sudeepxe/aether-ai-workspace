@@ -97,8 +97,9 @@ that needs an API operation that lists a user's workspaces.
 
 ### Saved before answered
 
-Each request that changes workspace data runs in one database transaction. By default
-FastAPI closes such a transaction only after it has sent the response. A client could be
+Apart from sign-in and chat messages, which save their own steps, a request that changes
+workspace data runs in one database transaction. By default FastAPI closes such a
+transaction only after it has sent the response. A client could be
 told "created" and then get a 404 for the same workspace a moment later. In the browser
 this showed as "Couldn't set up your workspace" right after signing up.
 
