@@ -8,7 +8,7 @@ API_DIR := apps/api
 WEB_DIR := apps/web
 COMPOSE := docker compose -f infra/compose/compose.yml
 
-.PHONY: help bootstrap dev dev-observability down down-observability lint typecheck test test-integration test-contract build clean env-check secrets-edit secrets-env secrets-env-verify minio-setup openapi openapi-check secrets-rotation-drill devon-quickstart demo-gif migrate partitions
+.PHONY: help bootstrap dev dev-observability down down-observability lint typecheck test test-integration test-contract build clean env-check secrets-edit secrets-env secrets-env-verify minio-setup openapi openapi-check secrets-rotation-drill devon-quickstart demo-gif migrate partitions benchmark
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -88,6 +88,13 @@ openapi-check: ## Fail if the committed spec is out of date (CI contract-drift g
 
 secrets-rotation-drill: ## Prove SOPS/age recipient rotation actually rotates (scratch files only, S10 #109)
 	./infra/secrets/verify-rotation-drill.sh
+
+benchmark: ## Rerun both published evaluations and compare every value (needs `make dev` + `make migrate`, no API key set)
+	cd $(API_DIR) && export PYTHONPATH=../.. \
+		&& uv run python -m evals.harness.cli run --report-json /tmp/aether-eval-v1.json \
+		&& uv run python -m evals.harness.verify /tmp/aether-eval-v1.json ../../docs/evals/latest-report.json \
+		&& uv run python -m evals.harness.retrieval_cli run --report-json /tmp/aether-eval-v2.json \
+		&& uv run python -m evals.harness.verify /tmp/aether-eval-v2.json ../../docs/evals/retrieval-v2-2026-12-28.json
 
 devon-quickstart: ## Prove docs/api/quickstart.md's claim for real (needs `make dev` + api + worker already running, S10 #110)
 	cd $(API_DIR) && uv run python scripts/verify_devon_quickstart.py
