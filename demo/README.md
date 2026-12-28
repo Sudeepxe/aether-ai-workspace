@@ -42,7 +42,7 @@ flowchart LR
 
 Tests require the same passages, order, scores and prompts as the application, for 118
 searches. PostgreSQL's word splitting was rebuilt from its behaviour, so unusual technical
-notation such as `Llama-3.1-8B` can be split differently. The test allows this in at most
+notation such as `module.long_function_name` can be split differently. The test allows this in at most
 2% of the paragraphs it compares.
 
 Left out: PDF, Word and HTML files, malware scanning, rewriting a follow-up question,
