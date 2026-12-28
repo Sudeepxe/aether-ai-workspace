@@ -78,7 +78,11 @@ gap in the join logic, not a parsing library bug (the CommonMark
 tokenization itself was correct; the bug is in how this codebase
 consumes it).
 
-**What changed:** this bug remains unfixed in `apps/api/src/aether/app/ingestion`
+**Update:** the bug was fixed later, in commit `c2c4331`. The parser now inserts a
+space for soft and hard line breaks, and two regression tests cover it. The text
+below describes the state before that fix.
+
+**What changed at the time:** this bug remained unfixed in `apps/api/src/aether/app/ingestion`
 — fixing ingestion parser code was out of scope for what was an
 eval-set-building phase (`CLAUDE.md` rule 6, no scope creep). It was
 worked around, not fixed: v2's corpus documents were reflowed to

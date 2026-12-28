@@ -7,7 +7,9 @@ Conventional-Commit title.
 ## Setup
 
 Prereqs: Docker + compose v2, [uv](https://docs.astral.sh/uv/), Node 22 LTS,
-make, sops + age, git ≥ 2.40. Then `make bootstrap` (target ≤ 15 min).
+make and git ≥ 2.40. `sops` and `age` are needed only to edit the encrypted
+secrets. Then follow [Installation](README.md#installation) and
+[Quick start](README.md#quick-start) in the README.
 
 ## Conventions
 
@@ -28,8 +30,23 @@ An architectural change (new dependency, new boundary, changed contract)
 needs an ADR (`docs/adr/0000-adr-template.md`). Accepted ADRs are immutable;
 supersede with a new one.
 
+## Before opening a pull request
+
+```bash
+make lint typecheck test
+make test-integration       # needs Docker
+cd apps/web && npm test
+```
+
+Changes to API routes also need `make openapi`, which regenerates the committed
+specification. Changes to `docs/` are checked for broken links in CI.
+
+Never write a metric or benchmark into a file unless you ran it. If it has not been
+measured, write `TBD — not yet measured`. The full rules are in
+[CLAUDE.md](CLAUDE.md).
+
 ## Testing standards
 
-See `SPRINT_0_PLAN §18` (in `docs/planning/sprint-0.md`): requirement-
+See section 18 of the [Sprint 0 plan](docs/planning/sprint-0.md): requirement-
 traceable names where applicable, no sleeps, no real network in unit tests,
 frozen clocks via ports, synthetic fixtures only.

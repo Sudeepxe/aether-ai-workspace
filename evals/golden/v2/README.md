@@ -163,8 +163,8 @@ appear in the top 10 at all.
   no real LLM provider key is configured in this environment. This
   phase built no chat-turn faithfulness machinery at all — that's
   explicitly Phase 7's job (real-provider run), not this one's.
-- **A real markdown-parsing bug was found and worked around, not
-  fixed**: `apps/api/src/aether/app/ingestion/parsers/markdown_parser.py`'s
+- **A real markdown-parsing bug was found and worked around here, and
+  fixed later in commit `c2c4331`.** As it stood during this phase: `apps/api/src/aether/app/ingestion/parsers/markdown_parser.py`'s
   `_plain_text` joins CommonMark inline-token content with `""`, which
   silently drops the space a `softbreak` token represents — any
   markdown paragraph manually hard-wrapped across multiple source lines
