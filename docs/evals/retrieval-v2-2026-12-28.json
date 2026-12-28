@@ -1,0 +1,768 @@
+{
+  "embedder": "local-hash-fallback (embedding_version=1)",
+  "per_query": [
+    {
+      "query_id": "answerable-01-access-token-expiry",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.032266458495966696,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-02-refresh-reuse-consequence",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.6309297535714575,
+      "top_fused_score": 0.03177805800756621,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        2
+      ]
+    },
+    {
+      "query_id": "answerable-03-api-key-environment-prefix",
+      "case_class": "answerable",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "answerable-04-enumeration-safety",
+      "case_class": "answerable",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "answerable-05-key-rotation-overlap",
+      "case_class": "answerable",
+      "recall_at_5": 0.3333333333333333,
+      "recall_at_6": 0.3333333333333333,
+      "recall_at_10": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.6116735596570921,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1,
+        9
+      ]
+    },
+    {
+      "query_id": "answerable-06-multiple-valid-keys",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.029551337359792925,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-07-first-api-key-use",
+      "case_class": "answerable",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "answerable-08-malware-scan-outcome",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.031099324975891997,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-09-hash-embedding-fallback",
+      "case_class": "answerable",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "answerable-10-dead-letter-state",
+      "case_class": "answerable",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "answerable-11-failed-documents-visible",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.6309297535714575,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        2
+      ]
+    },
+    {
+      "query_id": "answerable-12-upload-size-ceiling",
+      "case_class": "answerable",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 1.0,
+      "mrr": 0.14285714285714285,
+      "ndcg_at_10": 0.3333333333333333,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        7
+      ]
+    },
+    {
+      "query_id": "answerable-13-single-chunk-document",
+      "case_class": "answerable",
+      "recall_at_5": 0.5,
+      "recall_at_6": 0.5,
+      "recall_at_10": 0.5,
+      "mrr": 0.3333333333333333,
+      "ndcg_at_10": 0.3065735963827292,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        3
+      ]
+    },
+    {
+      "query_id": "answerable-14-provider-order",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.029906956136464335,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-15-breaker-failure-count",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.03047794966520434,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-16-breaker-cooldown",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-17-no-mid-stream-retry",
+      "case_class": "answerable",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "answerable-18-unrecognized-model-startup-error",
+      "case_class": "answerable",
+      "recall_at_5": 0.5,
+      "recall_at_6": 0.5,
+      "recall_at_10": 1.0,
+      "mrr": 0.25,
+      "ndcg_at_10": 0.448643819352159,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        4,
+        9
+      ]
+    },
+    {
+      "query_id": "answerable-19-concurrency-semaphore-duration",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.6309297535714575,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        2
+      ]
+    },
+    {
+      "query_id": "answerable-20-per-model-pricing",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.6309297535714575,
+      "top_fused_score": 0.03021353930031804,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        2
+      ]
+    },
+    {
+      "query_id": "answerable-21-rrf-constant",
+      "case_class": "answerable",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "answerable-22-mmr-weight",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.03047794966520434,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-23-missing-embedding-diversity",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.02889344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-24-two-gate-protocol",
+      "case_class": "answerable",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.5,
+      "mrr": 0.1,
+      "ndcg_at_10": 0.17723928678404774,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        10
+      ]
+    },
+    {
+      "query_id": "answerable-25-threshold-calibration-method",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.031099324975891997,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-26-degraded-mode-triggers",
+      "case_class": "answerable",
+      "recall_at_5": 0.5,
+      "recall_at_6": 0.5,
+      "recall_at_10": 0.5,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.6131471927654584,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-27-last-owner-protection",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.02921395544346364,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-28-rls-session-config",
+      "case_class": "answerable",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "answerable-29-soft-limit-purpose",
+      "case_class": "answerable",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "answerable-30-budget-reset-manual-action",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.03047794966520434,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-31-rls-violation-expected-value",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.03278688524590164,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-32-tracing-sample-ratio",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.029906956136464335,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-33-no-collector-tracing-fallback",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.031544957774465976,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "answerable-34-audit-log-events",
+      "case_class": "answerable",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "answerable-35-slo-tier-topology",
+      "case_class": "answerable",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.03028233151183971,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "near-miss-01-outbox-retry-forever",
+      "case_class": "near_miss",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": 1,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "near-miss-02-router-mid-stream-retry",
+      "case_class": "near_miss",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg_at_10": 0.5,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        3
+      ]
+    },
+    {
+      "query_id": "near-miss-03-budget-admission-estimate-source",
+      "case_class": "near_miss",
+      "recall_at_5": 0.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 0.16666666666666666,
+      "ndcg_at_10": 0.3562071871080222,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": 2,
+      "relevant_ranks": [
+        6
+      ]
+    },
+    {
+      "query_id": "near-miss-04-export-download-mechanism",
+      "case_class": "near_miss",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "near-miss-05-deletion-async-job",
+      "case_class": "near_miss",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_10": 0.0,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "near-miss-06-always-zero-metric",
+      "case_class": "near_miss",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.029051670471052088,
+      "would_refuse": false,
+      "distractor_rank": 9,
+      "relevant_ranks": [
+        1
+      ]
+    },
+    {
+      "query_id": "near-miss-07-estimate-vs-settled-gap",
+      "case_class": "near_miss",
+      "recall_at_5": 1.0,
+      "recall_at_6": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "top_fused_score": 0.0315136476426799,
+      "would_refuse": false,
+      "distractor_rank": 3,
+      "relevant_ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "query_id": "near-miss-08-failure-count-threshold",
+      "case_class": "near_miss",
+      "recall_at_5": 0.0,
+      "recall_at_6": 0.0,
+      "recall_at_10": 1.0,
+      "mrr": 0.1,
+      "ndcg_at_10": 0.2890648263178879,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": [
+        10
+      ]
+    },
+    {
+      "query_id": "unanswerable-01-embedding-fine-tuning",
+      "case_class": "unanswerable_populated",
+      "recall_at_5": null,
+      "recall_at_6": null,
+      "recall_at_10": null,
+      "mrr": null,
+      "ndcg_at_10": null,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "unanswerable-02-custom-refusal-message",
+      "case_class": "unanswerable_populated",
+      "recall_at_5": null,
+      "recall_at_6": null,
+      "recall_at_10": null,
+      "mrr": null,
+      "ndcg_at_10": null,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "unanswerable-03-workspace-count-limit",
+      "case_class": "unanswerable_populated",
+      "recall_at_5": null,
+      "recall_at_6": null,
+      "recall_at_10": null,
+      "mrr": null,
+      "ndcg_at_10": null,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "unanswerable-04-multi-region",
+      "case_class": "unanswerable_populated",
+      "recall_at_5": null,
+      "recall_at_6": null,
+      "recall_at_10": null,
+      "mrr": null,
+      "ndcg_at_10": null,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "unanswerable-05-audit-log-retention",
+      "case_class": "unanswerable_populated",
+      "recall_at_5": null,
+      "recall_at_6": null,
+      "recall_at_10": null,
+      "mrr": null,
+      "ndcg_at_10": null,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "unanswerable-06-viewer-role-budget",
+      "case_class": "unanswerable_populated",
+      "recall_at_5": null,
+      "recall_at_6": null,
+      "recall_at_10": null,
+      "mrr": null,
+      "ndcg_at_10": null,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "unanswerable-07-duplicate-model-name-conflict",
+      "case_class": "unanswerable_populated",
+      "recall_at_5": null,
+      "recall_at_6": null,
+      "recall_at_10": null,
+      "mrr": null,
+      "ndcg_at_10": null,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "unanswerable-08-quarantine-vs-delete",
+      "case_class": "unanswerable_populated",
+      "recall_at_5": null,
+      "recall_at_6": null,
+      "recall_at_10": null,
+      "mrr": null,
+      "ndcg_at_10": null,
+      "top_fused_score": 0.029051670471052088,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "unanswerable-09-chat-p99-latency-target",
+      "case_class": "unanswerable_populated",
+      "recall_at_5": null,
+      "recall_at_6": null,
+      "recall_at_10": null,
+      "mrr": null,
+      "ndcg_at_10": null,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "unanswerable-10-read-only-api-key",
+      "case_class": "unanswerable_populated",
+      "recall_at_5": null,
+      "recall_at_6": null,
+      "recall_at_10": null,
+      "mrr": null,
+      "ndcg_at_10": null,
+      "top_fused_score": 0.01639344262295082,
+      "would_refuse": false,
+      "distractor_rank": null,
+      "relevant_ranks": []
+    }
+  ],
+  "aggregate": {
+    "total_queries": 53,
+    "answerable_recall_at_5": 0.5952380952380952,
+    "answerable_recall_at_6": 0.5952380952380952,
+    "answerable_recall_at_10": 0.6619047619047619,
+    "answerable_mrr": 0.5664625850340136,
+    "answerable_ndcg_at_10": 0.5718379943588757,
+    "near_miss_recall_at_10": 0.625,
+    "near_miss_distractor_beats_truth_rate": 0.3333333333333333,
+    "unanswerable_refusal_correct_rate": 0.0
+  }
+}
