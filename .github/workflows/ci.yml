@@ -238,71 +238,32 @@ jobs:
           retention-days: 7
 
   eval-smoke:
-    # The v1 golden set (20 cases, issue #70) through the real harness
-    # (issue #69) — path-filtered per §6.4's cost-bounded PR tier: only
-    # runs when retrieval/generation/chunking/config code or the eval
-    # harness/golden set itself actually changed. Gates merge on a
-    # mechanical-metric regression (this set's real, verified 100%
-    # baseline) — faithfulness/adversarial-safety never gate, since
-    # they're honestly not measured without a real LLM provider key
-    # (issue #71). No separate API/worker process needed: the harness
-    # drives the real HTTP app in-process and ingests via
-    # DocumentProcessor directly (same bypass-the-queue-but-not-the-
-    # pipeline pattern the integration suite already uses), so this
-    # job's infra is lighter than e2e's.
+    # Reruns both published evaluations and compares every value with
+    # docs/evals/: the v1 golden set (20 cases through the real HTTP app,
+    # issue #70) and the v2 retrieval set (53 questions). v1 must also
+    # stay at its verified 100% baseline. Faithfulness and adversarial
+    # safety never gate, since they're honestly not measured without a
+    # real LLM provider key (issue #71). The harness drives the app
+    # in-process, so this job needs no separate API or worker.
+    #
+    # A change that is meant to move a result commits the new result file
+    # and the documents that quote it (docs/ENGINEERING.md).
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { fetch-depth: 0 }
-      - name: Check whether AI-relevant paths changed
-        id: changes
-        run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            BASE="${{ github.event.pull_request.base.sha }}"
-          else
-            BASE="${{ github.event.before }}"
-          fi
-          PATHS="apps/api/src/aether/app/retrieval apps/api/src/aether/app/llm \
-            apps/api/src/aether/app/chat apps/api/src/aether/app/ingestion/chunking.py \
-            apps/api/src/aether/adapters/echo apps/api/src/aether/adapters/openai \
-            apps/api/src/aether/adapters/anthropic apps/api/src/aether/adapters/local \
-            apps/api/src/aether/adapters/groq apps/api/src/aether/adapters/openai_compatible \
-            apps/api/src/aether/adapters/postgres/chunk_search.py \
-            apps/api/src/aether/embedding_selection.py apps/api/src/aether/ports/retrieval.py \
-            apps/api/src/aether/config.py evals"
-          if [ -z "$BASE" ] || ! git cat-file -e "$BASE" 2>/dev/null; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          elif git diff --quiet "$BASE" HEAD -- $PATHS; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        if: steps.changes.outputs.changed == 'true'
       - uses: ./.github/actions/start-stack
-      - name: Run eval smoke (golden set v1)
-        if: steps.changes.outputs.changed == 'true'
-        working-directory: apps/api
-        env:
-          PYTHONPATH: ../..
-          AETHER_DATABASE_URL: postgresql://app_api:app-api-dev-only@localhost:5432/aether
-          AETHER_DATABASE_MIGRATOR_URL: postgresql://aether:aether-dev-only@localhost:5432/aether
-          AETHER_DATABASE_WORKER_URL: postgresql://app_worker:app-worker-dev-only@localhost:5432/aether
-          AETHER_REDIS_URL: redis://localhost:6379/0
-          AETHER_JWT_SIGNING_KEY: "ENa+PofIf23y5gFynYezonUkV5iu0pgeEe/PHlqCG4E=" # gitleaks:allow
-          AETHER_JWT_KID: dev-1
-        run: uv run python -m evals.harness.cli run --report-json /tmp/eval-smoke-report.json
-      - name: Upload eval report
-        if: steps.changes.outputs.changed == 'true' && always()
+      - name: Reproduce the published evaluations
+        run: make benchmark
+      - name: Upload the fresh results
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: eval-smoke-report
-          path: /tmp/eval-smoke-report.json
+          path: /tmp/aether-eval-v*.json
           retention-days: 30
           if-no-files-found: ignore
-      - name: No AI-relevant paths changed
-        if: steps.changes.outputs.changed == 'false'
-        run: echo "Skipping eval smoke — no retrieval/generation/chunking/eval-harness paths changed."
 
   zap-baseline:
     # S10 #108 (§7.6, §10.5): OWASP ZAP baseline scan (passive scan +

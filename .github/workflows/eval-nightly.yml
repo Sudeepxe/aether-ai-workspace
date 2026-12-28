@@ -23,16 +23,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - uses: ./.github/actions/start-stack
-      - name: Run the full golden set
+      - name: Reproduce the published evaluations
+        run: make benchmark
+      - name: Run the golden set with the configured model providers
         working-directory: apps/api
         env:
           PYTHONPATH: ../..
-          AETHER_DATABASE_URL: postgresql://app_api:app-api-dev-only@localhost:5432/aether
-          AETHER_DATABASE_MIGRATOR_URL: postgresql://aether:aether-dev-only@localhost:5432/aether
-          AETHER_DATABASE_WORKER_URL: postgresql://app_worker:app-worker-dev-only@localhost:5432/aether
-          AETHER_REDIS_URL: redis://localhost:6379/0
-          AETHER_JWT_SIGNING_KEY: "ENa+PofIf23y5gFynYezonUkV5iu0pgeEe/PHlqCG4E=" # gitleaks:allow
-          AETHER_JWT_KID: dev-1
           # Real provider keys, if this repo's secrets ever configure
           # them (they don't today) — the harness's own judge.py honestly
           # reports not_measured/skipped_same_family otherwise, never a
@@ -45,6 +41,8 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: eval-nightly-report-${{ github.run_id }}
-          path: /tmp/eval-nightly-report.json
+          path: |
+            /tmp/eval-nightly-report.json
+            /tmp/aether-eval-v*.json
           retention-days: 90
           if-no-files-found: ignore
