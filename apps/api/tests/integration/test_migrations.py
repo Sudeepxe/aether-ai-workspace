@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 import asyncpg
 import pytest
 
@@ -227,3 +229,43 @@ async def test_app_worker_can_write_chunks_but_not_delete(db_bootstrap_pool: asy
         )
     privileges = {r["privilege_type"] for r in rows}
     assert privileges == {"SELECT", "INSERT", "UPDATE"}, f"got {privileges}"
+
+
+@pytest.mark.parametrize(
+    ("occurred_at", "partition"),
+    [
+        (datetime(2026, 10, 1, tzinfo=UTC), "audit_events_2026_10"),
+        (datetime(2027, 12, 31, tzinfo=UTC), "audit_events_2027_12"),
+        (datetime(2030, 1, 1, tzinfo=UTC), "audit_events_default"),
+    ],
+)
+async def test_audit_events_accepts_rows_after_september_2026(
+    db_bootstrap_pool: asyncpg.Pool, occurred_at: datetime, partition: str
+) -> None:
+    """The original partitions stopped at 2026-09, so every later insert
+    failed, including the audit row written by each registration."""
+    async with db_bootstrap_pool.acquire() as conn:
+        landed_in = await conn.fetchval(
+            """
+            INSERT INTO audit_events (id, action, target_type, target_id, occurred_at)
+            VALUES (gen_random_uuid(), 'test.event', 'test', gen_random_uuid(), $1)
+            RETURNING tableoid::regclass::text
+            """,
+            occurred_at,
+        )
+    assert landed_in == partition
+
+
+@pytest.mark.parametrize("table", ["audit_events", "usage_events"])
+async def test_partitioned_tables_have_a_default_partition(
+    db_bootstrap_pool: asyncpg.Pool, table: str
+) -> None:
+    async with db_bootstrap_pool.acquire() as conn:
+        default = await conn.fetchval(
+            """
+            SELECT partdefid::regclass::text FROM pg_partitioned_table
+            WHERE partrelid = $1::text::regclass
+            """,
+            table,
+        )
+    assert default == f"{table}_default"
