@@ -8,7 +8,7 @@ API_DIR := apps/api
 WEB_DIR := apps/web
 COMPOSE := docker compose -f infra/compose/compose.yml
 
-.PHONY: help bootstrap dev dev-observability down down-observability lint typecheck test test-integration test-contract build clean env-check secrets-edit secrets-env secrets-env-verify minio-setup openapi openapi-check secrets-rotation-drill devon-quickstart
+.PHONY: help bootstrap dev dev-observability down down-observability lint typecheck test test-integration test-contract build clean env-check secrets-edit secrets-env secrets-env-verify minio-setup openapi openapi-check secrets-rotation-drill devon-quickstart demo-gif migrate partitions
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -73,8 +73,12 @@ test-contract: ## OpenAPI diff + schemathesis conformance, real PG/Redis via tes
 	# accumulates *within* one job's multiple pytest invocations, not
 	# across separate jobs) — the unit/integration jobs already own that gate.
 
-migrate: ## Apply Alembic migrations (needs AETHER_DATABASE_MIGRATOR_URL reachable)
+migrate: ## Apply Alembic migrations, then create partitions (needs AETHER_DATABASE_MIGRATOR_URL reachable)
 	cd $(API_DIR) && uv run alembic upgrade head
+	$(MAKE) partitions
+
+partitions: ## Create the next 12 months of usage and audit partitions (safe to repeat, ADR-8.3)
+	cd $(API_DIR) && uv run python scripts/ensure_partitions.py
 
 openapi: ## Regenerate packages/contracts/openapi.json from the app (ADR-9.2, generated artifact only)
 	cd $(API_DIR) && uv run python scripts/export_openapi.py
