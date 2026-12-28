@@ -1,4 +1,4 @@
-# The stack that seven CI jobs need: Postgres, Redis, MinIO and ClamAV,
+# The stack that several CI jobs need: Postgres, Redis, MinIO and ClamAV,
 # migrated, with the document bucket and, if asked, the API and worker.
 # The processes run directly through uv, not from the Docker images.
 # Later steps in the job see the same AETHER_* settings.
