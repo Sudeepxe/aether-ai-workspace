@@ -3,7 +3,7 @@
 A static page where a visitor asks questions about sample documents or their own, sees the
 passages Aether finds and when it refuses, reruns the 53 test questions, and tries to
 smuggle instructions into a document. No server, account or API key.
-[Back to the project README](../README.md)
+[Open the demo](https://sudeepxe12-aether-ai-workspace.static.hf.space) · [Back to the project README](../README.md)
 
 This is a light version of Aether's search, **not the hosted application**. The full
 application needs PostgreSQL, Redis, MinIO, ClamAV and two processes.
