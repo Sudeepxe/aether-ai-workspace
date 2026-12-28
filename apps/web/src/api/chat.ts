@@ -12,6 +12,10 @@ export function createWorkspace(name: string): Promise<Workspace> {
   return apiFetch<Workspace>("/v1/workspaces", { method: "POST", body: { name } });
 }
 
+export function getWorkspace(workspaceId: string): Promise<Workspace> {
+  return apiFetch<Workspace>(`/v1/workspaces/${workspaceId}`);
+}
+
 export function createThread(workspaceId: string, title?: string): Promise<Thread> {
   return apiFetch<Thread>(`/v1/workspaces/${workspaceId}/threads`, {
     method: "POST",

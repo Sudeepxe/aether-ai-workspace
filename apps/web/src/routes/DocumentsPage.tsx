@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import type { DocumentRecord, DocumentStatus } from "../api/types";
 import { useDeleteDocument, useDocuments, useUploadDocument } from "../hooks/useDocuments";
 import { useWorkspaceBootstrap } from "../hooks/useWorkspaceBootstrap";
+import { useAuthStore } from "../state/authStore";
 
 const STATUS_LABEL: Record<DocumentStatus, string> = {
   queued: "Queued",
@@ -46,7 +47,8 @@ function StatusBadge({ document }: { document: DocumentRecord }): JSX.Element {
 }
 
 export function DocumentsPage(): JSX.Element {
-  const { ids, error } = useWorkspaceBootstrap(true);
+  const userId = useAuthStore((s) => s.user?.id ?? null);
+  const { ids, error } = useWorkspaceBootstrap(userId);
 
   if (error !== null) {
     return (
