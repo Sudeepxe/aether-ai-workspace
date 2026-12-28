@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: read, packages: write, id-token: write }
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lowercase repository (GHCR requires lowercase image refs)
         run: echo "REPO_LC=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
       - uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
@@ -75,24 +75,24 @@ jobs:
             echo "- api: \`ghcr.io/${REPO_LC}-api@${{ steps.push_api.outputs.digest }}\` (signed)"
             echo "- web: \`ghcr.io/${REPO_LC}-web@${{ steps.push_web.outputs.digest }}\` (signed)"
           } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: sboms, path: sbom-*.json }
 
   rollback-rehearsal:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Start Postgres + Redis and run migrations
         run: |
           docker compose -f infra/compose/compose.yml --profile dev up -d --wait postgres redis
-      - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Migrate
         working-directory: apps/api
         env:
           AETHER_DATABASE_MIGRATOR_URL: postgresql://aether:aether-dev-only@localhost:5432/aether
         run: |
-          uv sync
+          uv sync --locked
           uv run alembic upgrade head
       - name: Build a real api image
         run: docker build -f infra/docker/api.Dockerfile -t aether-api:rollback-rehearsal .
