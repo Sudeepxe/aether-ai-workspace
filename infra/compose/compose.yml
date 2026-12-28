@@ -36,7 +36,14 @@ services:
       retries: 10
 
   minio:
-    image: minio/minio:RELEASE.2024-08-17T01-24-54Z@sha256:6f23072e3e222e64fe6f86b31a7f7aca971e5129e55cbccef649b109b8e651a1
+    # Built locally: Docker Hub no longer serves minio/minio. See the
+    # Dockerfile header. The first build compiles MinIO and takes a few
+    # minutes; later starts use the build cache.
+    image: aether-minio:RELEASE.2024-08-17T01-24-54Z
+    build:
+      context: ../docker
+      dockerfile: minio.Dockerfile
+    pull_policy: build
     profiles: ["dev"]
     command: server /data --console-address ":9001"
     environment:
@@ -45,7 +52,7 @@ services:
     ports: ["9000:9000", "9001:9001"]
     volumes: [minio_data:/data]
     healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9000/minio/health/ready"]
       interval: 10s
       timeout: 5s
       retries: 10

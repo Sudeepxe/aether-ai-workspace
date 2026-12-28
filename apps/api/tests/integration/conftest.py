@@ -39,8 +39,9 @@ REDIS_IMAGE = (
 MAILPIT_IMAGE = (
     "axllent/mailpit:v1.20@sha256:7eef0f38dbc85e4e264f2edf5d70fbb694826791e05cb2cae4fc9e3282f968f5"
 )
-# Same digest as infra/compose/compose.yml's minio service.
-MINIO_IMAGE = "minio/minio:RELEASE.2024-08-17T01-24-54Z@sha256:6f23072e3e222e64fe6f86b31a7f7aca971e5129e55cbccef649b109b8e651a1"
+# Same build as infra/compose/compose.yml's minio service.
+MINIO_IMAGE = "aether-minio:RELEASE.2024-08-17T01-24-54Z"
+MINIO_DOCKERFILE_DIR = API_DIR.parents[1] / "infra" / "docker"
 # No arm64 build published — dev machines on Apple Silicon need explicit
 # amd64 emulation; CI's amd64 runners get the same image natively.
 CLAMAV_IMAGE = (
@@ -151,6 +152,11 @@ def mailpit_client(mailpit: tuple[str, int, str]) -> Iterator[httpx.Client]:
 def minio_endpoint() -> Iterator[tuple[str, str, str]]:
     """Real MinIO — yields (host:port, access_key, secret_key), same
     credential shape as infra/compose/compose.yml's dev service."""
+    subprocess.run(  # noqa: S603 — fixed arguments, no untrusted input
+        ["docker", "build", "-f", "minio.Dockerfile", "-t", MINIO_IMAGE, "."],  # noqa: S607
+        cwd=MINIO_DOCKERFILE_DIR,
+        check=True,
+    )
     with MinioContainer(
         MINIO_IMAGE, access_key="aether", secret_key="aether-dev-only"
     ) as container:
