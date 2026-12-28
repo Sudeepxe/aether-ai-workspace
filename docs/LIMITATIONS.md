@@ -73,8 +73,8 @@ pre-committed upgrade trigger.
 
 *Update, 28 December 2026: the pinned Caddy image is now 2.11.9, which ships
 `golang.org/x/crypto` 0.57.0, above the fixed version named below. The exception in
-`.trivyignore` has not been removed yet; see
-[issue #136](https://github.com/Sudeepxe/aether-ai-workspace/issues/136). The text below
+`.trivyignore` was removed on the same day, and the scan passes without it
+([issue #136](https://github.com/Sudeepxe/aether-ai-workspace/issues/136)). The text below
 describes the earlier image.*
 
 **`CVE-2026-56854` in `caddy:2-alpine` is an accepted, documented risk, not

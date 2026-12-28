@@ -20,6 +20,7 @@ results.
 | [Architecture](architecture/README.md) | Index of the blueprint, chapter by chapter |
 | [Decision records](adr/README.md) | 56 decisions, with rejected alternatives |
 | [Deliberate trade-offs](TRADE_OFFS.md) | What is missing on purpose, and why |
+| [Engineering](ENGINEERING.md) | Checks, reproducing the results, security scans and design notes |
 | [Limitations](LIMITATIONS.md) | Every known gap, with evidence |
 | [Cost, latency and scale](COST_AND_SCALE.md) | Cost per question, index lifecycle and scale limits |
 

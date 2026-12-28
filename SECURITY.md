@@ -13,6 +13,12 @@ Please do not open public issues for security reports.
 Coordinated disclosure with a 90-day window (see Blueprint §9.4). Credit is
 given in release notes unless you prefer otherwise.
 
+## Automated checks
+
+Every pull request, and `main` every Monday, is scanned for vulnerable packages and
+images, committed secrets and unsafe code. [Engineering](docs/ENGINEERING.md#security-checks)
+lists the tools and what makes each one fail.
+
 ## Scope notes
 
 The published known-gaps register (Blueprint §10.6) lists deliberate v1

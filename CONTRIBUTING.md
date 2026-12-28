@@ -35,11 +35,13 @@ supersede with a new one.
 ```bash
 make lint typecheck test
 make test-integration       # needs Docker
+make benchmark              # needs `make dev` and `make migrate`; compares the published results
 cd apps/web && npm test
 ```
 
 Changes to API routes also need `make openapi`, which regenerates the committed
 specification. Changes to `docs/` are checked for broken links in CI.
+[Engineering](docs/ENGINEERING.md) lists every check.
 
 Never write a metric or benchmark into a file unless you ran it. If it has not been
 measured, write `TBD — not yet measured`. The full rules are in
