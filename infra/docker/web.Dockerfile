@@ -16,6 +16,6 @@ RUN --mount=type=cache,target=/root/.npm npm ci
 COPY apps/web .
 RUN npm run build
 
-FROM caddy:2-alpine@sha256:5f5c8640aae01df9654968d946d8f1a56c497f1dd5c5cda4cf95ab7c14d58648 AS runtime
+FROM caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0 AS runtime
 COPY --from=builder /build/dist /usr/share/caddy
 EXPOSE 80
