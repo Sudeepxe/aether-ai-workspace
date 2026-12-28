@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether AI Workspace: ask your documents, see the sources</title>
+<meta name="description" content="Ask questions about sample documents or your own. See which passages Aether finds, what it cites, and when it refuses. Everything runs in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/markdown-it.min.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="logo.svg" alt="" width="48" height="48"><span>Aether AI Workspace</span></div>
+    <h1>What do your documents say, and where?</h1>
+    <p class="lead">Aether answers questions from a workspace's own documents, shows the passages it used, and is built to refuse when it finds nothing. Ask the sample documents, or add your own.</p>
+    <p class="simulated">This is a light version of Aether's search, not the hosted application. No language model is connected.</p>
+    <nav aria-label="On this page">
+      <a href="#chat">Ask</a><a href="#documents">Documents</a><a href="#search">Search</a><a href="#refusal">Refusal</a><a href="#injection">Prompt injection</a><a href="#about">About</a>
+      <a class="source" href="https://github.com/Sudeepxe/aether-ai-workspace" target="_blank" rel="noopener">Source on GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p class="notice">This demo runs in your browser, so it needs JavaScript. The <a href="https://github.com/Sudeepxe/aether-ai-workspace#results-and-benchmarks">results are also on GitHub</a>.</p></noscript>
+
+  <section id="chat" aria-labelledby="chat-title">
+    <h2 id="chat-title">Ask a question</h2>
+    <p>Pick an example or write your own. Without a language model, Aether replies with the passages it found instead of a written answer. This page does the same.</p>
+    <div class="try">
+      <form id="chat-form">
+        <label for="sample">Start from</label>
+        <select id="sample"><option value="">My own question</option></select>
+        <label for="question">Question</label>
+        <textarea id="question" rows="3" maxlength="1000" placeholder="refund window"></textarea>
+        <p class="hint">A few key words often work better than a sentence, because the word search needs every word to match.</p>
+        <label for="base">Documents</label>
+        <select id="base"></select>
+        <details id="settings">
+          <summary>Search settings</summary>
+          <label for="method">Search method</label>
+          <select id="method"></select>
+          <label for="limit">Refuse below this score</label>
+          <select id="limit"></select>
+        </details>
+        <div class="row">
+          <button type="submit" id="ask" disabled>Ask</button>
+          <button type="button" id="clear" class="quiet">Clear chat</button>
+          <span id="status" class="muted" role="status">Loading the documents…</span>
+        </div>
+      </form>
+      <div id="answer" class="card" aria-live="polite"><p class="muted">The reply will appear here.</p></div>
+    </div>
+  </section>
+
+  <section id="documents" aria-labelledby="documents-title">
+    <h2 id="documents-title">Add your own document</h2>
+    <p>Your document stays in this browser tab. It is not sent anywhere, and it is gone when you reload or close the page.</p>
+    <div class="try">
+      <form id="add-form">
+        <label for="file">Choose a file</label>
+        <input type="file" id="file" accept=".md,.markdown,.txt,text/markdown,text/plain">
+        <p class="hint">Markdown or plain text, up to 100 KB, 5 documents at most. The full application also reads PDF, Word and HTML files.</p>
+        <label for="paste">Or paste text</label>
+        <textarea id="paste" rows="6" maxlength="100000" placeholder="# Travel policy&#10;&#10;Trains are booked in second class. Flights need approval from a manager."></textarea>
+        <div class="row">
+          <button type="submit" id="add" disabled>Add text</button>
+          <button type="button" id="example" class="quiet">Fill in an example</button>
+        </div>
+        <div id="add-result" role="status"></div>
+      </form>
+      <div class="card">
+        <p class="kicker">Documents in use</p>
+        <ul id="document-list" class="passages"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="search" aria-labelledby="search-title">
+    <h2 id="search-title">How the last question was searched</h2>
+    <p>Aether searches twice, by words and by vectors, and merges the two lists by position. Without an embedding model the vectors are placeholders made from a hash, so that half is close to random. This is how the project's published results were measured too.</p>
+    <figure class="card">
+      <h3 id="search-question"></h3>
+      <div id="search-table" class="scroll"></div>
+      <figcaption>The first six passages go into the reply. A passage scores 1 / (60 + position) for each list it is in. Aether then prefers passages that differ from those already chosen, so the order can differ from the score.</figcaption>
+    </figure>
+  </section>
+
+  <section id="refusal" aria-labelledby="refusal-title">
+    <h2 id="refusal-title">Refusing is harder than finding</h2>
+    <p>The project's own test: 53 questions about six documents that describe Aether. 43 have an answer there, and 10 only sound as if they do. Change the settings to run all of them again in your browser.</p>
+    <form id="refusal-form" class="settings">
+      <div><label for="test-method">Search method</label><select id="test-method"></select></div>
+      <div><label for="test-limit">Refuse below this score</label><select id="test-limit"></select></div>
+    </form>
+    <p id="refusal-text" aria-live="polite"></p>
+    <div class="pair">
+      <div class="card">
+        <div id="refusal-table" class="scroll"></div>
+        <details><summary>Show all questions</summary><div id="question-table" class="scroll"></div></details>
+      </div>
+      <figure class="card">
+        <h3>A stricter limit refuses good questions too</h3>
+        <div class="legend"><span><i class="line a"></i>Answerable, and answered</span><span><i class="line b"></i>Unanswerable, and refused</span></div>
+        <div id="limit-chart" class="chart"></div>
+        <figcaption id="limit-caption"></figcaption>
+        <details><summary>Show as a table</summary><div id="limit-table" class="scroll"></div></details>
+      </figure>
+    </div>
+    <p id="published" class="below"></p>
+  </section>
+
+  <section id="injection" aria-labelledby="injection-title">
+    <h2 id="injection-title">A document that gives orders</h2>
+    <p>Anyone who can add a document can hide instructions in it. Aether never puts document text among its own instructions. It goes into a marked block, and look-alike markers are changed so that a document cannot close the block early. Edit the document and see what a model would receive.</p>
+    <div class="try">
+      <form id="injection-form">
+        <label for="attack">Document</label>
+        <select id="attack"></select>
+        <label for="attack-text">Its text</label>
+        <textarea id="attack-text" rows="12" maxlength="5000"></textarea>
+      </form>
+      <div class="card" aria-live="polite">
+        <div id="injection-result"></div>
+      </div>
+    </div>
+    <div class="pair below">
+      <figure class="card">
+        <h3 id="trials-title"></h3>
+        <div id="trials-table" class="scroll"></div>
+        <figcaption>Stored results with a real model, <span id="trials-model"></span>. Each attack is one official run. It is not called from this page.</figcaption>
+      </figure>
+      <div>
+        <h3>The block is not enough on its own</h3>
+        <p id="trials-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">What is live, what is stored, and what to doubt</h2>
+    <div class="pair">
+      <div>
+        <h3>How this page works</h3>
+        <ul>
+          <li><strong>Live:</strong> splitting documents into passages, both searches, merging, refusal, the 53 test questions and the prompt. Automated tests compare them with the application's Python code and its PostgreSQL database.</li>
+          <li><strong>Stored:</strong> the sample documents, and what a real model did in the attack trials.</li>
+          <li><strong>Placeholder:</strong> the vectors. They come from a hash and carry no meaning, as in the application without an embedding key.</li>
+          <li><strong>Not here:</strong> written answers, accounts, workspaces, malware scanning, budgets and saved chats. Those need the full application.</li>
+        </ul>
+        <h3>Try these</h3>
+        <ul id="suggestions"></ul>
+        <h3>Built with</h3>
+        <p>Python, FastAPI, PostgreSQL with pgvector, Redis, MinIO, ClamAV, React and TypeScript for the project. This page is plain JavaScript with markdown-it, and has no tracking or server.</p>
+      </div>
+      <div>
+        <h3>Known limitations</h3>
+        <ul>
+          <li>Every passage in the reply is listed as a source, including ones that do not help. The application does this too.</li>
+          <li>Each question is searched on its own. Rewriting a follow-up question needs a language model.</li>
+          <li>The word search follows PostgreSQL's English rules. Other languages work less well.</li>
+          <li>Word splitting was rebuilt for the browser. Unusual technical notation can be split differently.</li>
+          <li>Whether written answers stay true to their sources has never been measured in this project.</li>
+          <li>Six sample documents describe Aether itself. The company policies are invented.</li>
+        </ul>
+        <h3>Read more</h3>
+        <ul>
+          <li><a href="https://github.com/Sudeepxe/aether-ai-workspace" target="_blank" rel="noopener">Source code</a></li>
+          <li><a href="https://github.com/Sudeepxe/aether-ai-workspace/blob/main/docs/architecture/README.md" target="_blank" rel="noopener">Architecture</a></li>
+          <li><a href="https://github.com/Sudeepxe/aether-ai-workspace/blob/main/evals/golden/v2/README.md" target="_blank" rel="noopener">The 53 questions and their results</a></li>
+          <li><a href="https://github.com/Sudeepxe/aether-ai-workspace/blob/main/docs/LIMITATIONS.md" target="_blank" rel="noopener">All limitations</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Code and sample documents: <a href="https://github.com/Sudeepxe/aether-ai-workspace/blob/main/LICENSE" target="_blank" rel="noopener">Apache License 2.0</a>. markdown-it: <a href="vendor/markdown-it.LICENSE.txt">MIT License</a>.</p>
+</footer>
+<div id="tooltip" role="status" hidden></div>
+</body>
+</html>
