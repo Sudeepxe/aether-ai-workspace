@@ -303,6 +303,6 @@ transcripts in `PHASE7_MITIGATION_RESULTS.md`.
 Stated plainly, not buried: per-stage latency (embed → retrieve →
 generate) is `TBD — not yet measured` anywhere in this repository — no
 benchmark has been run. Cost per 1000 queries (≈$0.106, `openai/gpt-oss-20b`)
-is in the README, not repeated here, since it's a cost figure, not a
+is in [`COST_AND_SCALE.md`](COST_AND_SCALE.md), not repeated here, since it's a cost figure, not a
 retrieval or generation-quality measurement. This document is retrieval
 and real-provider generation numbers only.
