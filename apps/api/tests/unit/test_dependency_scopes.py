@@ -8,10 +8,13 @@ from __future__ import annotations
 import inspect
 from collections.abc import Iterator
 
+import pytest
 from fastapi.dependencies.models import Dependant
 
 from aether.http.app import create_app
 from aether.http.authz import _iter_api_routes
+
+pytestmark = pytest.mark.unit
 
 
 def _walk(dependant: Dependant) -> Iterator[Dependant]:
