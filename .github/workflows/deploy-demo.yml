@@ -1,0 +1,73 @@
+name: deploy-demo
+
+# Publishes demo/site to a free static Hugging Face Space, then tests the public
+# page as a visitor without an account. HF_TOKEN is used here and nowhere else.
+on:
+  push:
+    branches: [main]
+    paths: ["demo/site/**", "demo/tests/browser_check.mjs", ".github/workflows/deploy-demo.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-demo
+  cancel-in-progress: false
+
+env:
+  SPACE: sudeepxe12/aether-ai-workspace
+
+jobs:
+  deploy:
+    name: Upload to Hugging Face
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      url: ${{ steps.address.outputs.url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: false
+      # The pinned version and date fix every package that can see the token.
+      - name: Install the Hugging Face client
+        run: uv tool install --exclude-newer 2026-12-20 huggingface_hub==2.8.0
+      - name: Create the Space if needed, then upload
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::The HF_TOKEN secret is missing."; exit 1
+          fi
+          hf repos create "$SPACE" --type space --sdk static --public --exist-ok
+          hf upload "$SPACE" demo/site . --type space --delete "*" \
+            --commit-message "Deploy ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+      - name: Find the public address
+        id: address
+        run: |
+          url=$(curl -fsS --retry 5 "https://huggingface.co/api/spaces/$SPACE" | jq -er .host)
+          echo "url=$url/" >> "$GITHUB_OUTPUT"
+          echo "::notice title=Demo address::$url"
+
+  verify:
+    name: Test the public page
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BROWSER_CHANNEL: chrome
+      CHECK_DEPLOYED: "1"
+      URL: ${{ needs.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.1
+      - name: Use the demo without logging in
+        run: node demo/tests/browser_check.mjs "$URL"

@@ -306,6 +306,40 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
+  demo:
+    # The public demo (demo/README.md) repeats the search code in JavaScript.
+    # This job runs the application's code against Postgres again, requires the
+    # same answers from the page, and then uses the page in a browser.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BROWSER_CHANNEL: chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Start and migrate Postgres
+        run: |
+          docker compose -f infra/compose/compose.yml --profile dev up -d --wait postgres
+          (cd apps/api && uv sync --locked)
+          make migrate
+      - name: The demo's data and expected answers are current
+        working-directory: apps/api
+        run: |
+          uv run ruff format --check ../../demo
+          uv run ruff check ../../demo
+          uv run python ../../demo/build_data.py --check
+      - name: The page gives the application's answers
+        run: node --test demo/tests/engine.test.mjs
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.1
+      - name: Use the demo in a browser
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory demo/site > /dev/null 2>&1 &
+          curl -sS --retry 10 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8000/
+          node demo/tests/browser_check.mjs http://127.0.0.1:8000/
+
   zap-baseline:
     # S10 #108 (§7.6, §10.5): OWASP ZAP baseline scan (passive scan +
     # OpenAPI-aware spidering, not a full active scan — a different risk/
