@@ -126,7 +126,9 @@ async def create_workspace(
     body: CreateWorkspaceRequest,
     response: Response,
     session: AuthenticatedSession = Depends(get_current_session),
-    new_workspace: tuple[UUID, CreateWorkspace] = Depends(get_new_workspace_connection),
+    new_workspace: tuple[UUID, CreateWorkspace] = Depends(
+        get_new_workspace_connection, scope="function"
+    ),
 ) -> WorkspaceResponse:
     workspace_id, use_case = new_workspace
     workspace = await use_case.execute(
@@ -147,7 +149,7 @@ async def create_workspace(
 async def get_workspace(
     workspace_id: UUID,
     response: Response,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> WorkspaceResponse:
     workspace = await scope.get_workspace.execute(GetWorkspaceCommand(workspace_id=workspace_id))
     response.headers["ETag"] = _etag(workspace)
@@ -164,7 +166,7 @@ async def update_workspace(
     workspace_id: UUID,
     body: UpdateWorkspaceRequest,
     response: Response,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
     if_match: str | None = Header(default=None, alias="If-Match"),
 ) -> WorkspaceResponse:
     require_capability(scope.caller_membership.role, MANAGE_BUDGETS)
@@ -198,7 +200,7 @@ async def update_workspace(
 async def delete_workspace(
     workspace_id: UUID,
     response: Response,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> DeletionJobResponse:
     require_capability(scope.caller_membership.role, MANAGE_WORKSPACE)
     job = await scope.delete_workspace.execute(
@@ -217,7 +219,9 @@ async def delete_workspace(
     dependencies=[Depends(rate_limit_by_user(RateLimitClass.CHEAP))],
 )
 async def get_deletion_job(
-    workspace_id: UUID, job_id: UUID, scope: WorkspaceScope = Depends(get_workspace_scope)
+    workspace_id: UUID,
+    job_id: UUID,
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> DeletionJobResponse:
     job = await scope.get_deletion_job.execute(
         GetDeletionJobCommand(workspace_id=workspace_id, job_id=job_id)
@@ -235,7 +239,7 @@ async def get_deletion_job(
 async def export_workspace(
     workspace_id: UUID,
     response: Response,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> ExportJobResponse:
     # §7.3's RBAC matrix gates "Workspace delete/export/transfer" as a
     # single Owner-only row — the same capability DELETE uses, not a
@@ -259,7 +263,9 @@ async def export_workspace(
     dependencies=[Depends(rate_limit_by_user(RateLimitClass.CHEAP))],
 )
 async def get_export_job(
-    workspace_id: UUID, job_id: UUID, scope: WorkspaceScope = Depends(get_workspace_scope)
+    workspace_id: UUID,
+    job_id: UUID,
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> ExportJobResponse:
     view = await scope.get_export_job.execute(
         GetExportJobCommand(workspace_id=workspace_id, job_id=job_id)
@@ -274,7 +280,7 @@ async def get_export_job(
     dependencies=[Depends(rate_limit_by_user(RateLimitClass.CHEAP))],
 )
 async def list_members(
-    workspace_id: UUID, scope: WorkspaceScope = Depends(get_workspace_scope)
+    workspace_id: UUID, scope: WorkspaceScope = Depends(get_workspace_scope, scope="function")
 ) -> list[MembershipResponse]:
     members = await scope.list_members.execute(ListMembersCommand(workspace_id=workspace_id))
     return [_to_membership_response(m) for m in members]
@@ -290,7 +296,7 @@ async def update_member_role(
     workspace_id: UUID,
     user_id: UUID,
     body: UpdateMemberRoleRequest,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> MembershipResponse:
     require_capability(scope.caller_membership.role, MANAGE_MEMBERS)
     membership = await scope.update_member_role.execute(
@@ -311,7 +317,9 @@ async def update_member_role(
     dependencies=[Depends(rate_limit_by_user(RateLimitClass.CHEAP))],
 )
 async def remove_member(
-    workspace_id: UUID, user_id: UUID, scope: WorkspaceScope = Depends(get_workspace_scope)
+    workspace_id: UUID,
+    user_id: UUID,
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> None:
     require_capability(scope.caller_membership.role, MANAGE_MEMBERS)
     await scope.remove_member.execute(

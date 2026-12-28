@@ -64,7 +64,7 @@ def _to_document_response(document: Document) -> DocumentResponse:
 async def initiate_document_upload(
     workspace_id: UUID,
     body: InitiateUploadRequest,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> InitiateUploadResponse:
     require_capability(scope.caller_membership.role, MANAGE_DOCUMENTS)
     result = await scope.initiate_document_upload.execute(
@@ -93,7 +93,7 @@ async def initiate_document_upload(
 async def confirm_document_upload(
     workspace_id: UUID,
     body: ConfirmUploadRequest,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> DocumentResponse:
     require_capability(scope.caller_membership.role, MANAGE_DOCUMENTS)
     document = await scope.confirm_document_upload.execute(
@@ -118,7 +118,7 @@ async def confirm_document_upload(
 )
 async def list_documents(
     workspace_id: UUID,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
     cursor: str | None = Query(default=None),
     limit: int = Query(default=DEFAULT_PAGE_LIMIT),
 ) -> DocumentListResponse:
@@ -145,7 +145,7 @@ async def list_documents(
 async def get_document(
     workspace_id: UUID,
     document_id: UUID,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> DocumentResponse:
     require_capability(scope.caller_membership.role, READ_KNOWLEDGE_BASE)
     document = await scope.get_document.execute(
@@ -163,7 +163,7 @@ async def get_document(
 async def delete_document(
     workspace_id: UUID,
     document_id: UUID,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> None:
     require_capability(scope.caller_membership.role, MANAGE_DOCUMENTS)
     await scope.delete_document.execute(

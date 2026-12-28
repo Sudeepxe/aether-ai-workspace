@@ -1,6 +1,12 @@
 """FastAPI dependency providers — the only place ``request.app.state`` is
 touched, and the only place a Bearer header is turned into a verified
-session (Blueprint ADR-7.1/7.2)."""
+session (Blueprint ADR-7.1/7.2).
+
+Routes must take the dependencies here that ``yield`` inside a transaction
+with ``Depends(..., scope="function")``. FastAPI's default leaves them only
+after the response is sent, so a client could be told 201 before the commit
+and get a 404 for the row on its next request.
+"""
 
 from __future__ import annotations
 

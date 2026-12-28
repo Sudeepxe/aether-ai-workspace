@@ -56,7 +56,7 @@ def _to_api_key_response(api_key: ApiKey) -> ApiKeyResponse:
 async def create_api_key(
     workspace_id: UUID,
     body: CreateApiKeyRequest,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> CreateApiKeyResponse:
     require_capability(scope.caller_membership.role, MANAGE_API_KEYS)
     result = await scope.create_api_key.execute(
@@ -88,7 +88,7 @@ async def create_api_key(
 )
 async def list_api_keys(
     workspace_id: UUID,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> ApiKeyListResponse:
     require_capability(scope.caller_membership.role, MANAGE_API_KEYS)
     keys = await scope.list_api_keys.execute(ListApiKeysCommand(workspace_id=workspace_id))
@@ -104,7 +104,7 @@ async def list_api_keys(
 async def revoke_api_key(
     workspace_id: UUID,
     key_id: UUID,
-    scope: WorkspaceScope = Depends(get_workspace_scope),
+    scope: WorkspaceScope = Depends(get_workspace_scope, scope="function"),
 ) -> None:
     require_capability(scope.caller_membership.role, MANAGE_API_KEYS)
     await scope.revoke_api_key.execute(
