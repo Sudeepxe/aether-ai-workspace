@@ -107,6 +107,8 @@ jobs:
         run: |
           docker build -f infra/docker/api.Dockerfile -t aether-api:ci .
           docker build -f infra/docker/web.Dockerfile -t aether-web:ci .
+      - name: Check that the API and worker can be loaded in the image
+        run: docker run --rm aether-api:ci python -c "import aether.http.app, aether.workers.main"
       - name: Scan api image (trivy)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
