@@ -12,7 +12,7 @@ import { useAuthStore } from "../state/authStore";
 export function ChatPage(): JSX.Element {
   const user = useAuthStore((s) => s.user);
   const logout = useLogout();
-  const { ids, error } = useWorkspaceBootstrap(true);
+  const { ids, error } = useWorkspaceBootstrap(user?.id ?? null);
 
   if (error !== null) {
     return (
