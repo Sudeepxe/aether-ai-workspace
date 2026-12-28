@@ -4,11 +4,11 @@
 `evals/harness/cli.py` (Sprint 7) against real infrastructure: real
 ingestion, real hybrid retrieval, real Gate 1, real chat flow, over the
 [v1 golden set](../../evals/golden/v1/README.md) (20 cases across
-answerable/unanswerable/adversarial/multi-turn). `eval-nightly.yml`
-regenerates this on a schedule against `main`; `ci.yml`'s path-filtered
-`eval-smoke` job runs the same harness on every PR that touches
-retrieval/generation/chunking code and gates merge on a mechanical-metric
-regression.
+answerable/unanswerable/adversarial/multi-turn). `make benchmark` reruns
+this set and the [v2 retrieval set](retrieval-v2-2026-12-28.json) and compares
+every value with the files in this folder. `ci.yml`'s `eval-smoke` job does
+that on every pull request, and `eval-nightly.yml` every night. See
+[reproducing the published results](../ENGINEERING.md#reproducing-the-published-results).
 
 **North Star status (§1.7): not yet determinable.** Faithfulness ≥ 90% ∧
 correct-refusal ≥ 90% both need a real generator judged by a real

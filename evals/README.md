@@ -17,7 +17,8 @@ not part of it.
 
 Run it: `cd apps/api && PYTHONPATH=../.. uv run python -m evals.harness.cli run`
 against a running dev stack (`make dev`, migrated, with the bucket
-provisioned via `make minio-setup`).
+provisioned via `make minio-setup`). `make benchmark` runs both golden sets and
+compares them with the published results.
 
 **Data policy (ADR-9.5, Ch. 9 F-2):** all eval documents are synthetic and
 project-authored. No scraped, copyrighted, or personal content — a PII scan

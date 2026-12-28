@@ -138,7 +138,7 @@ make migrate
 `make dev` starts PostgreSQL, Redis, MinIO, ClamAV and a local mailbox, and waits
 until they are healthy. The first run compiles MinIO from its official source, which
 took about two minutes on the test machine. `make migrate` creates the database
-tables.
+tables and the next 12 months of partitions.
 
 ## Quick start
 
@@ -317,7 +317,8 @@ embedding model has never been measured here.
 | Time per stage: embed, retrieve, generate | TBD — not yet measured | [Details](docs/COST_AND_SCALE.md) |
 
 The basic and harder retrieval runs were repeated on 28 December 2026 and gave the
-same numbers as the committed reports. The Groq results date from September 2026 and
+same numbers as the committed reports. `make benchmark` repeats both and compares every
+value, and so does each pull request. The Groq results date from September 2026 and
 were not repeated.
 
 ### Making the score check stricter costs too many good answers
@@ -375,14 +376,15 @@ Checked on 28 December 2026 on Linux:
 
 | Check | Result |
 |---|---|
-| Unit and architecture tests | 366 passed, 87% coverage (80% required) |
-| Integration and security tests | 210 passed, 2 skipped because they need provider keys |
-| Web component tests | 37 passed |
-| Browser tests | 2 passed |
+| Unit and architecture tests | 377 passed, 87% coverage (80% required) |
+| Integration and security tests | 213 passed, 2 skipped because they need provider keys |
+| Web component tests | 44 passed |
+| Browser tests | 3 passed |
 | Ruff, mypy strict, import rules, ESLint, TypeScript | Passed |
 
-GitHub Actions also runs an API conformance test, a ZAP security scan, a short load
-test and the basic evaluation on pull requests.
+GitHub Actions also runs an API conformance test, security scans of the code, packages,
+images and running API, a short load test and both evaluations on pull requests.
+[Engineering](docs/ENGINEERING.md) explains each check.
 
 These release drills passed on the dates shown and were not repeated for this page:
 
@@ -395,16 +397,16 @@ These release drills passed on the dates shown and were not repeated for this pa
 
 ### Known repository issues
 
-- **Scheduled checks have stopped.** GitHub disabled the nightly evaluation, load and
-  failure tests and the weekly quickstart test after a period of inactivity.
-- **Monthly partitions are created ahead of time.** They cover usage and audit records
-  to the end of 2027. Later records go into a default partition until someone adds
-  more.
-- **Signing in as someone else in the same browser shows an error.** The app remembers
-  the previous user's workspace. The API refuses access, so nothing leaks, but the
-  chat does not load until the site data is cleared.
-- **History can look empty after a reload with `npm run dev`.** React's development
-  mode creates two workspaces. The production build is not affected.
+- **Scheduled checks can stop by themselves.** GitHub disables them after 60 days
+  without activity in the repository. They were switched on again in December 2026.
+- **Your chat does not follow you to another browser.** The app remembers its workspace
+  in the browser, because the API cannot list a user's workspaces yet. A second browser
+  gets a new, empty one.
+- **Monthly partitions need `make migrate` or `make partitions` once a year.** Until
+  then, later usage and audit records wait in a default partition. The next run moves
+  them.
+- **Only five of the eleven CI jobs block a merge.** The branch rule does not include the
+  integration, browser and evaluation jobs.
 
 ## Roadmap
 
@@ -444,9 +446,9 @@ items.
 - **Prompt leaks are mitigated, not eliminated.** In 4 of 6 trials after the fix, up to
   about 50 characters of the system prompt reached the user before the reply was
   stopped. Paraphrased or translated leaks were not tested.
-- **One scanner exception needs review.** CVE-2026-56854 was accepted because this setup
-  never uses the affected SSH code in the web app's Caddy image. The current image has
-  the fixed version, but the exception is still in `.trivyignore`.
+- **The web image has 8 known high-severity findings.** They are in libraries compiled
+  into Caddy, and the newest Caddy image still has them. Whether they can be exploited
+  here has not been checked. No critical finding and no scanner exception remains.
 - **There is no multi-factor authentication.**
 - **Two code comments once claimed protections that nobody had checked.** An
   independent audit found both, and they are fixed. It is a reason to test security
@@ -472,6 +474,7 @@ behind these points.
 | [API quickstart](docs/api/quickstart.md) | Connect your own application |
 | [Architecture](docs/architecture/README.md) | Understand the design and threat model |
 | [Decision records](docs/adr/README.md) | See why each choice was made |
+| [Engineering](docs/ENGINEERING.md) | See what is checked, and reproduce the results |
 | [Evaluation report](docs/EVALUATION_REPORT.md) | Check how each number was measured |
 | [Failure log](docs/FAILURE_LOG.md) | Read what went wrong and what changed |
 | [Runbooks](docs/runbooks/README.md) | Respond to an alert |

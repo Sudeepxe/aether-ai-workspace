@@ -179,7 +179,9 @@ appear in the top 10 at all.
   verified 100% baseline), there is no established "should be X%"
   target for v2 yet — wiring it into `eval-smoke`/`eval-nightly` as an
   actual regression gate is a deliberate follow-up decision, not
-  assumed here.
+  assumed here. *Update, 28 December 2026: `eval-smoke` now fails if any
+  value differs from the published run, in either direction. There is still
+  no minimum score.*
 - **RRF/MMR/chunking constants are unevaluated against this data** —
   this phase measured against the *current* constants; tuning them is
   Phase 6's explicit scope.
