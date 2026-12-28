@@ -24,7 +24,9 @@ async function send(page: Page, text: string): Promise<void> {
   await page.getByLabel("Message").fill(text);
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page.getByText(text)).toBeVisible({ timeout: 10_000 });
-  await expect(page.getByText("I don't have information about that")).toBeVisible({
+  // The streamed reply and the saved message overlap for a moment, so wait
+  // for exactly one.
+  await expect(page.getByText("I don't have information about that")).toHaveCount(1, {
     timeout: 10_000,
   });
 }
