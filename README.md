@@ -405,7 +405,7 @@ These release drills passed on the dates shown and were not repeated for this pa
 - **Monthly partitions need `make migrate` or `make partitions` once a year.** Until
   then, later usage and audit records wait in a default partition. The next run moves
   them.
-- **Only five of the eleven CI jobs block a merge.** The branch rule does not include the
+- **Only five of the twelve CI jobs block a merge.** The branch rule does not include the
   integration, browser and evaluation jobs.
 
 ## Roadmap
